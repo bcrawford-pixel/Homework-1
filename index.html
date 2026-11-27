@@ -18,11 +18,14 @@
     </header>
 
     <main id="main-content" class="page-main">
+      <!-- Requirement 1: Button changes content -->
       <section class="introduction">
-        <h2>Welcome to my webpage!</h2>
-        <p>Here are a few things I enjoy doing in my free time.</p>
+        <h2 id="welcomeHeading">Welcome to my webpage!</h2>
+        <p id="welcomeText">Here are a few things I enjoy doing in my free time.</p>
+        <button id="funFactBtn" type="button">Show Gaming Fun Fact</button>
       </section>
 
+      <!-- Requirement 2: Style changes on input -->
       <article id="about" class="content-card">
         <h2>About Me</h2>
         <p>
@@ -30,15 +33,39 @@
           activities. I love learning, trying new experiences, and taking time
           to enjoy the things that make life fun and meaningful.
         </p>
+        <div class="theme-customizer">
+          <label for="cardColorInput">Customize this card's background color:</label>
+          <input
+            type="text"
+            id="cardColorInput"
+            placeholder="Try typing lightblue, #fef3c7, or lightgreen"
+          />
+        </div>
       </article>
 
+      <!-- Requirement 3: Dynamic list (with Bonus remove feature) -->
       <article id="hobbies" class="content-card">
         <h2>My Hobbies</h2>
-        <ul>
-          <li>Playing Video Games</li>
-          <li>Building Lego Sets</li>
-          <li>Cooking</li>
+        <ul id="hobbiesList">
+          <li>
+            <span>Playing Video Games</span>
+            <button type="button" class="remove-hobby-btn">Remove</button>
+          </li>
+          <li>
+            <span>Building Lego Sets</span>
+            <button type="button" class="remove-hobby-btn">Remove</button>
+          </li>
+          <li>
+            <span>Cooking</span>
+            <button type="button" class="remove-hobby-btn">Remove</button>
+          </li>
         </ul>
+
+        <div class="add-hobby-controls">
+          <label for="newHobbyInput">Add another hobby:</label>
+          <input type="text" id="newHobbyInput" placeholder="e.g., Photography" />
+          <button id="addHobbyBtn" type="button">Add Hobby</button>
+        </div>
       </article>
 
       <article id="favorite" class="content-card">
@@ -65,5 +92,7 @@
     <footer class="site-footer">
       <p>Thanks for visiting my webpage!</p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
