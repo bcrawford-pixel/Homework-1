@@ -93,3 +93,104 @@ newHobbyInput.addEventListener("keydown", (event) => {
     addNewHobby();
   }
 });
+
+// ==========================================
+// 4. Accessible contact form validation
+// ==========================================
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const requiredFields = [
+  {
+    input: document.getElementById("contactName"),
+    error: document.getElementById("contactNameError"),
+    label: "Name",
+  },
+  {
+    input: document.getElementById("contactEmail"),
+    error: document.getElementById("contactEmailError"),
+    label: "Email",
+  },
+  {
+    input: document.getElementById("contactSubject"),
+    error: document.getElementById("contactSubjectError"),
+    label: "Favorite game or hobby",
+  },
+  {
+    input: document.getElementById("contactMessage"),
+    error: document.getElementById("contactMessageError"),
+    label: "Message",
+  },
+];
+
+function showFieldError(field, message) {
+  field.error.textContent = message;
+  field.input.setAttribute("aria-invalid", "true");
+}
+
+function clearFieldError(field) {
+  field.error.textContent = "";
+  field.input.removeAttribute("aria-invalid");
+}
+
+// Clear the visible error as soon as the user starts correcting that field.
+requiredFields.forEach((field) => {
+  field.input.addEventListener("input", () => {
+    clearFieldError(field);
+    formStatus.textContent = "";
+  });
+});
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formStatus.textContent = "";
+
+  let firstInvalidField = null;
+
+  requiredFields.forEach((field) => {
+    const value = field.input.value.trim();
+    if (!value) {
+      showFieldError(field, `${field.label} is required.`);
+      firstInvalidField ??= field.input;
+    } else if (field.input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      showFieldError(field, "Enter a valid email address, such as name@example.com.");
+      firstInvalidField ??= field.input;
+    } else {
+      clearFieldError(field);
+    }
+  });
+
+  if (firstInvalidField) {
+    formStatus.textContent = "Please correct the highlighted fields.";
+    firstInvalidField.focus();
+    return;
+  }
+
+  formStatus.textContent = "Thanks! Your message is ready to send.";
+  contactForm.reset();
+});
+
+// ==========================================
+// 5. Bonus: Fetch a public random-fact API
+// ==========================================
+const factBtn = document.getElementById("factBtn");
+const factResult = document.getElementById("factResult");
+
+factBtn.addEventListener("click", async () => {
+  factBtn.disabled = true;
+  factResult.textContent = "Loading a fun fact…";
+
+  try {
+    const response = await fetch("https://uselessfacts.jsph.pl/api/v2/facts/random?language=en");
+    if (!response.ok) {
+      throw new Error(`Request failed (${response.status}).`);
+    }
+
+    const data = await response.json();
+    factResult.textContent = data.text || "No fact was returned. Please try again.";
+  } catch (error) {
+    factResult.textContent = "Sorry, the fun fact could not be loaded. Please try again later.";
+    console.error("Fun fact request failed:", error);
+  } finally {
+    factBtn.disabled = false;
+  }
+});
