@@ -14,53 +14,33 @@
         <a href="#about">About Me</a>
         <a href="#hobbies">My Hobbies</a>
         <a href="#favorite">My Favorite Hobby</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main id="main-content" class="page-main">
-      <!-- Requirement 1: Button changes content -->
       <section class="introduction">
         <h2 id="welcomeHeading">Welcome to my webpage!</h2>
         <p id="welcomeText">Here are a few things I enjoy doing in my free time.</p>
         <button id="funFactBtn" type="button">Show Gaming Fun Fact</button>
       </section>
 
-      <!-- Requirement 2: Style changes on input -->
       <article id="about" class="content-card">
         <h2>About Me</h2>
-        <p>
-          I am a passionate individual who enjoys exploring new interests and
-          activities. I love learning, trying new experiences, and taking time
-          to enjoy the things that make life fun and meaningful.
-        </p>
+        <p>I am a passionate individual who enjoys exploring new interests and activities. I love learning, trying new experiences, and taking time to enjoy the things that make life fun and meaningful.</p>
         <div class="theme-customizer">
           <label for="cardColorInput">Customize this card's background color:</label>
-          <input
-            type="text"
-            id="cardColorInput"
-            placeholder="Try typing lightblue, #fef3c7, or lightgreen"
-          />
+          <input type="text" id="cardColorInput" placeholder="Try typing lightblue, #fef3c7, or lightgreen" />
         </div>
       </article>
 
-      <!-- Requirement 3: Dynamic list (with Bonus remove feature) -->
       <article id="hobbies" class="content-card">
         <h2>My Hobbies</h2>
         <ul id="hobbiesList">
-          <li>
-            <span>Playing Video Games</span>
-            <button type="button" class="remove-hobby-btn">Remove</button>
-          </li>
-          <li>
-            <span>Building Lego Sets</span>
-            <button type="button" class="remove-hobby-btn">Remove</button>
-          </li>
-          <li>
-            <span>Cooking</span>
-            <button type="button" class="remove-hobby-btn">Remove</button>
-          </li>
+          <li><span>Playing Video Games</span><button type="button" class="remove-hobby-btn">Remove</button></li>
+          <li><span>Building Lego Sets</span><button type="button" class="remove-hobby-btn">Remove</button></li>
+          <li><span>Cooking</span><button type="button" class="remove-hobby-btn">Remove</button></li>
         </ul>
-
         <div class="add-hobby-controls">
           <label for="newHobbyInput">Add another hobby:</label>
           <input type="text" id="newHobbyInput" placeholder="e.g., Photography" />
@@ -71,11 +51,7 @@
       <article id="favorite" class="content-card">
         <h2>My Favorite Hobby</h2>
         <h3>Playing Video Games</h3>
-        <p>
-          Playing video games allows me to immerse myself in different worlds,
-          challenge my problem-solving skills, and connect with friends online.
-          It is a great way to relax and have fun after a long day.
-        </p>
+        <p>Playing video games allows me to immerse myself in different worlds, challenge my problem-solving skills, and connect with friends online. It is a great way to relax and have fun after a long day.</p>
         <h3>My Favorite Video Games</h3>
         <ol>
           <li>God of War</li>
@@ -87,6 +63,42 @@
           <figcaption>Playing video games by myself</figcaption>
         </figure>
       </article>
+
+      <section id="contact" class="content-card contact-card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Get in touch</h2>
+        <p>Have a hobby or game recommendation? Send me a note.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="contactName">Name <span aria-hidden="true">*</span></label>
+            <input id="contactName" name="name" type="text" autocomplete="name" required aria-describedby="contactNameError" />
+            <span class="field-error" id="contactNameError"></span>
+          </div>
+          <div class="form-field">
+            <label for="contactEmail">Email <span aria-hidden="true">*</span></label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" required aria-describedby="contactEmailError" />
+            <span class="field-error" id="contactEmailError"></span>
+          </div>
+          <div class="form-field">
+            <label for="contactSubject">Favorite game or hobby <span aria-hidden="true">*</span></label>
+            <input id="contactSubject" name="subject" type="text" required aria-describedby="contactSubjectError" />
+            <span class="field-error" id="contactSubjectError"></span>
+          </div>
+          <div class="form-field">
+            <label for="contactMessage">Message <span aria-hidden="true">*</span></label>
+            <textarea id="contactMessage" name="message" rows="4" required aria-describedby="contactMessageError"></textarea>
+            <span class="field-error" id="contactMessageError"></span>
+          </div>
+          <button type="submit">Send message</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="content-card fact-card" aria-labelledby="fact-heading">
+        <h2 id="fact-heading">A little something extra</h2>
+        <p>Fetch a random fun fact from a free public API.</p>
+        <button id="factBtn" type="button">Get a fun fact</button>
+        <p id="factResult" class="fact-result" role="status" aria-live="polite"></p>
+      </section>
     </main>
 
     <footer class="site-footer">
